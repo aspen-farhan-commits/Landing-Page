@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Equipment Dealership Service Software | ASPEN by Charter</title>
+<meta name="description" content="Run a more profitable service department. ASPEN helps equipment dealers track work orders, technician time & warranty claims in one system. Book a demo.">
+<style>
+/* ============================================================
+   ASPEN BRAND TOKENS — swap hex values to exact brand guide
+   ============================================================ */
+:root{
+  --aspen-green:#6CBE45;        /* primary brand green */
+  --aspen-green-dark:#4E9A2E;
+  --aspen-blue:#1E9CD7;         /* brand blue */
+  --aspen-blue-dark:#1478A8;
+  --aspen-navy:#16283C;         /* headings / dark text */
+  --ink:#2E3A47;                /* body text */
+  --ink-soft:#5A6875;
+  --bg:#FFFFFF;
+  --bg-soft:#F5F8F6;
+  --bg-card:#FFFFFF;
+  --line:#E3E9E5;
+  --grad:linear-gradient(90deg,var(--aspen-green) 0%,var(--aspen-blue) 100%);
+  --grad-soft:linear-gradient(90deg,rgba(108,190,69,.10),rgba(30,156,215,.10));
+  --radius:14px;
+  --shadow:0 6px 24px rgba(22,40,60,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+img{max-width:100%;display:block}
+a{color:var(--aspen-blue-dark);text-decoration:none}
+h1,h2,h3,h4{color:var(--aspen-navy);line-height:1.2;font-weight:700}
+section{padding:72px 0}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.kicker{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--aspen-green-dark);margin-bottom:12px}
+.center{text-align:center}
+.sub{color:var(--ink-soft);font-size:1.06rem;max-width:640px}
+.center .sub{margin:12px auto 0}
+
+/* Buttons */
+.btn{display:inline-block;padding:14px 30px;border-radius:999px;font-weight:700;font-size:1rem;cursor:pointer;border:none;transition:.2s}
+.btn-primary{background:var(--aspen-green);color:#fff}
+.btn-primary:hover{background:var(--aspen-green-dark)}
+.btn-ghost{background:transparent;color:var(--aspen-navy);border:2px solid var(--line)}
+.btn-ghost:hover{border-color:var(--aspen-blue)}
+.btn-white{background:#fff;color:var(--aspen-navy)}
+.btn-white:hover{background:#eef5f0}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+.nav img{height:40px;width:auto}
+.nav ul{display:flex;gap:26px;list-style:none;font-weight:600;font-size:.94rem}
+.nav ul a{color:var(--aspen-navy)}
+.nav ul a:hover{color:var(--aspen-green-dark)}
+.nav .btn{padding:10px 22px;font-size:.9rem}
+@media(max-width:860px){.nav ul{display:none}}
+
+/* Hero */
+.hero{background:linear-gradient(180deg,#F2F8F3 0%,#fff 85%);padding:80px 0 60px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{font-size:2.6rem;margin-bottom:18px}
+.hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:1.12rem;color:var(--ink-soft);margin-bottom:28px;max-width:520px}
+.hero .cta-row{display:flex;gap:14px;flex-wrap:wrap}
+.hero-visual{position:relative}
+.hero-visual .shot{border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line)}
+.hero-visual .phone{position:absolute;right:-8px;bottom:-28px;width:34%;border-radius:12px;box-shadow:var(--shadow);border:1px solid var(--line)}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero h1{font-size:2rem}}
+
+/* Trust bar */
+.trust{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0}
+.trust .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.trust strong{color:var(--aspen-navy);font-size:1rem;white-space:nowrap}
+.oem{display:flex;gap:34px;align-items:center;flex-wrap:wrap}
+.oem span{font-weight:800;letter-spacing:.04em;color:#9AA6B0;font-size:1rem;filter:grayscale(1)}
+
+/* Pain cards */
+.pain{background:var(--bg-soft)}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:44px}
+@media(max-width:960px){.grid-4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid-4{grid-template-columns:1fr}}
+.card{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;box-shadow:var(--shadow)}
+.card .ico{width:46px;height:46px;border-radius:12px;background:var(--grad-soft);display:flex;align-items:center;justify-content:center;font-size:1.35rem;margin-bottom:16px}
+.card h3{font-size:1.05rem;margin-bottom:8px}
+.card p{font-size:.93rem;color:var(--ink-soft)}
+
+/* Stat band + ROI */
+.statband{background:var(--grad);color:#fff;padding:56px 0}
+.statband .wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+@media(max-width:860px){.statband .wrap{grid-template-columns:1fr}}
+.statband .big{font-size:3rem;font-weight:800;line-height:1.05}
+.statband p{opacity:.95;margin-top:12px;max-width:440px}
+.statband a{color:#fff;text-decoration:underline}
+.roi{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:var(--radius);padding:26px}
+.roi h3{color:#fff;margin-bottom:14px;font-size:1.1rem}
+.roi label{display:block;font-size:.8rem;font-weight:600;margin:10px 0 4px;opacity:.95}
+.roi input{width:100%;padding:9px 12px;border-radius:8px;border:none;font-size:.95rem}
+.roi .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.roi .out{margin-top:16px;background:#fff;color:var(--aspen-navy);border-radius:10px;padding:14px;text-align:center;font-weight:800;font-size:1.25rem}
+.roi .out small{display:block;font-weight:600;color:var(--ink-soft);font-size:.75rem}
+
+/* Pillars */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:44px}
+@media(max-width:860px){.grid-3{grid-template-columns:1fr}}
+.pillar{border-top:5px solid;border-image:var(--grad) 1;background:#fff;border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0 0 var(--radius) var(--radius);padding:30px 26px;box-shadow:var(--shadow)}
+.pillar h3{font-size:1.15rem;margin-bottom:10px}
+.pillar p{font-size:.95rem;color:var(--ink-soft)}
+
+/* Workflow */
+.flow{background:var(--bg-soft)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:48px}
+@media(max-width:960px){.steps{grid-template-columns:1fr;max-width:560px;margin-left:auto;margin-right:auto}}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px 18px;position:relative;box-shadow:var(--shadow)}
+.step .num{width:38px;height:38px;border-radius:50%;background:var(--grad);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.step h3{font-size:.98rem;margin-bottom:6px}
+.step p{font-size:.85rem;color:var(--ink-soft)}
+.flow .center-cta{text-align:center;margin-top:44px}
+
+/* Capabilities */
+.cap .grid-3 .card h3::before{content:"✓";color:var(--aspen-green-dark);font-weight:800;margin-right:8px}
+
+/* Split spotlights */
+.split .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+@media(max-width:860px){.split .wrap{grid-template-columns:1fr}}
+.split img.shot{border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line)}
+.split h2{font-size:1.9rem;margin-bottom:16px}
+.split ul{list-style:none;margin:18px 0 22px}
+.split ul li{padding-left:30px;position:relative;margin-bottom:12px;color:var(--ink-soft)}
+.split ul li::before{content:"✓";position:absolute;left:0;top:0;color:var(--aspen-green-dark);font-weight:800}
+.split .link{font-weight:700}
+.alt{background:var(--bg-soft)}
+.quote{margin-top:26px;background:var(--grad-soft);border-left:4px solid var(--aspen-green);border-radius:0 var(--radius) var(--radius) 0;padding:20px 22px}
+.quote p{font-style:italic;color:var(--aspen-navy);font-size:.97rem}
+.quote .who{margin-top:10px;font-style:normal;font-size:.85rem;font-weight:700;color:var(--ink-soft)}
+
+/* Comparison table */
+.compare table{width:100%;border-collapse:collapse;margin-top:44px;background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.compare th,.compare td{padding:16px 18px;text-align:center;border-bottom:1px solid var(--line);font-size:.95rem}
+.compare th{background:var(--bg-soft);color:var(--aspen-navy)}
+.compare td:first-child,.compare th:first-child{text-align:left;font-weight:600;color:var(--aspen-navy)}
+.compare .aspen-col{background:var(--grad-soft);font-weight:700}
+.compare th.aspen-col{background:var(--grad);color:#fff}
+.yes{color:var(--aspen-green-dark);font-weight:800}
+.no{color:#C4CDD4;font-weight:800}
+
+/* Success stories */
+.stories .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px}
+@media(max-width:860px){.stories .grid-2{grid-template-columns:1fr}}
+.story{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow)}
+.story .tag{display:inline-block;background:var(--grad-soft);color:var(--aspen-green-dark);font-size:.75rem;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:14px}
+.story h3{margin-bottom:10px}
+.story p{color:var(--ink-soft);font-size:.95rem;margin-bottom:16px}
+
+/* FAQ */
+.faq{background:var(--bg-soft)}
+.faq .item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+.faq button.q{width:100%;text-align:left;background:none;border:none;padding:20px 24px;font-size:1rem;font-weight:700;color:var(--aspen-navy);cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-family:inherit}
+.faq .q .chev{transition:.25s;color:var(--aspen-green-dark);font-size:1.2rem}
+.faq .a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 24px;color:var(--ink-soft);font-size:.95rem}
+.faq .item.open .a{max-height:220px;padding-bottom:20px}
+.faq .item.open .chev{transform:rotate(180deg)}
+.faq .list{max-width:820px;margin:44px auto 0}
+
+/* Final CTA */
+.final{background:var(--aspen-navy);color:#fff;padding:80px 0}
+.final .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+@media(max-width:860px){.final .wrap{grid-template-columns:1fr}}
+.final h2{color:#fff;font-size:2.1rem;margin-bottom:16px}
+.final p{color:#B9C6D2;max-width:480px;margin-bottom:24px}
+.final .contact{margin-top:22px;font-size:.95rem;color:#B9C6D2}
+.final .contact strong{color:#fff}
+.form{background:#fff;border-radius:var(--radius);padding:32px;box-shadow:var(--shadow)}
+.form h3{margin-bottom:18px}
+.form label{display:block;font-size:.82rem;font-weight:700;color:var(--aspen-navy);margin:12px 0 5px}
+.form input{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:8px;font-size:.95rem;font-family:inherit}
+.form input:focus{outline:2px solid var(--aspen-green);border-color:transparent}
+.form .btn{width:100%;margin-top:20px}
+.form small{display:block;margin-top:12px;color:var(--ink-soft);text-align:center}
+
+/* Footer */
+footer{background:#0F1D2C;color:#8FA0AF;padding:36px 0;font-size:.88rem}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer a{color:#B9C6D2}
+
+/* Mobile sticky CTA */
+.sticky-cta{display:none;position:fixed;bottom:0;left:0;right:0;z-index:60;padding:12px 16px;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 18px rgba(22,40,60,.12)}
+.sticky-cta .btn{width:100%;text-align:center}
+@media(max-width:860px){.sticky-cta{display:block}body{padding-bottom:70px}}
+
+h2.sec{font-size:2rem}
+@media(max-width:640px){h2.sec{font-size:1.6rem}section{padding:56px 0}}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="wrap nav">
+    <img src="https://static.wixstatic.com/media/1df144_7df9fb4c7005490ebc4bef024b5197c5~mv2.jpg/v1/fill/w_186,h_54,al_c,q_90/1df144_7df9fb4c7005490ebc4bef024b5197c5~mv2.jpg" alt="ASPEN by Charter logo">
+    <ul>
+      <li><a href="#">Solutions</a></li>
+      <li><a href="#">Industries</a></li>
+      <li><a href="#">Integrations</a></li>
+      <li><a href="#">Why ASPEN</a></li>
+      <li><a href="#">Resources</a></li>
+    </ul>
+    <a class="btn btn-primary" href="#demo">Book A Demo</a>
+  </div>
+</header>
+
+<!-- ============ 1. HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="kicker">ASPEN Service</span>
+      <h1>Service Department Software Built for <span>Equipment Dealers</span></h1>
+      <p>Keep technicians turning wrenches, capture every billable hour, and collect 100% of your warranty claims — all inside the DMS you already run your dealership on.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#demo">Book A Demo</a>
+        <a class="btn btn-ghost" href="#workflow">See How It Works ↓</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img class="shot" src="https://static.wixstatic.com/media/1df144_348dde44031949009b052789e2ec1888~mv2.png/v1/crop/x_0,y_7,w_2048,h_994/fill/w_880,h_427,al_c,q_95/ASPEN%20-%20Updated%20Main%20Image.png" alt="ASPEN dealership management dashboard">
+      <img class="phone" src="https://static.wixstatic.com/media/1df144_a540e46312c2480aa846664ac9b37817~mv2.png/v1/crop/x_0,y_0,w_524,h_604/fill/w_340,h_394,al_c,q_95/1df144_a540e46312c2480aa846664ac9b37817~mv2.png" alt="ASPEN Mobile work order screen">
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. TRUST BAR ============ -->
+<div class="trust">
+  <div class="wrap">
+    <strong>Trusted by 400+ dealership locations since 1978</strong>
+    <div class="oem" aria-label="OEM integrations">
+      <span>JOHN DEERE</span><span>KUBOTA</span><span>CNH</span><span>AGCO</span><span>BOBCAT</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 3. PAIN POINTS ============ -->
+<section class="pain">
+  <div class="wrap center">
+    <span class="kicker">Sound Familiar?</span>
+    <h2 class="sec">Your Service Department Shouldn't Run on<br>Whiteboards and Paper Tickets</h2>
+    <div class="grid-4">
+      <div class="card"><div class="ico">⏱</div><h3>Lost Hours</h3><p>Techs waiting at the parts counter or buried in paperwork instead of billing time on equipment.</p></div>
+      <div class="card"><div class="ico">📄</div><h3>Warranty Leakage</h3><p>Claims filed late — or never — across multiple OEM portals, and money you've earned written off.</p></div>
+      <div class="card"><div class="ico">👁</div><h3>No Visibility</h3><p>"Where's that work order?" calls all day, with no live view of what's actually in each bay.</p></div>
+      <div class="card"><div class="ico">🌾</div><h3>Seasonal Crush</h3><p>Planting and harvest backlogs with no way to triage jobs or keep customers informed on delays.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. STAT BAND + ROI CALCULATOR ============ -->
+<section class="statband">
+  <div class="wrap">
+    <div>
+      <div class="big">15–30 minutes saved<br>per work order.</div>
+      <p>That's what Equipment East technicians gained with ASPEN — often turning 2–3 jobs a day. <a href="#stories">Read their story →</a></p>
+    </div>
+    <div class="roi">
+      <h3>What's that worth in your shop?</h3>
+      <div class="row">
+        <div><label for="techs">Technicians</label><input id="techs" type="number" value="6" min="1"></div>
+        <div><label for="mins">Min saved / WO</label><input id="mins" type="number" value="20" min="5"></div>
+        <div><label for="rate">Labor rate ($/hr)</label><input id="rate" type="number" value="135" min="50"></div>
+      </div>
+      <div class="out" id="roiOut">$0<small>estimated billable hours recovered per year*</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. WHY ASPEN SERVICE ============ -->
+<section>
+  <div class="wrap center">
+    <span class="kicker">Why ASPEN Service</span>
+    <h2 class="sec">Run a Service Department That Pays<br>for the Whole Dealership</h2>
+    <div class="grid-3">
+      <div class="pillar"><h3>Grow Service Absorption</h3><p>Capture every billable hour and turn service into the profit engine that covers your dealership's fixed costs.</p></div>
+      <div class="pillar"><h3>Keep Technicians Productive</h3><p>Mobile tools, standard job codes, and real-time dispatch keep wrenches on equipment — not pens on paper.</p></div>
+      <div class="pillar"><h3>Never Miss a Warranty Dollar</h3><p>Track and collect 100% of outstanding claims across every OEM you carry, from one system.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. WORKFLOW ============ -->
+<section class="flow" id="workflow">
+  <div class="wrap center">
+    <span class="kicker">How It Works</span>
+    <h2 class="sec">From Check-In to Invoice — One System, Zero Re-Entry</h2>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h3>Check In Anywhere</h3><p>Open a work order from the counter, the yard, or the customer's field with ASPEN Mobile.</p></div>
+      <div class="step"><div class="num">2</div><h3>Assign & Schedule</h3><p>Dispatch from Service Queue's real-time board using standard job codes.</p></div>
+      <div class="step"><div class="num">3</div><h3>Repair & Document</h3><p>Techs clock in and out, add parts, attach photos, and log comments by voice-to-text.</p></div>
+      <div class="step"><div class="num">4</div><h3>File Warranty Instantly</h3><p>Submit OEM claims with photos attached the moment the work is complete.</p></div>
+      <div class="step"><div class="num">5</div><h3>Invoice & Get Paid</h3><p>One click to invoice. Take payment on the spot with ASPENPay.</p></div>
+    </div>
+    <div class="center-cta"><a class="btn btn-primary" href="#demo">Book A Demo</a></div>
+  </div>
+</section>
+
+<!-- ============ 7. KEY CAPABILITIES ============ -->
+<section class="cap">
+  <div class="wrap center">
+    <span class="kicker">Key Capabilities</span>
+    <h2 class="sec">Everything Your Service Department Needs</h2>
+    <div class="grid-3">
+      <div class="card"><h3>Work Order Management</h3><p>Create, assign, and track every job from open to invoiced with full activity history.</p></div>
+      <div class="card"><h3>Technician Time Tracking</h3><p>Clock in/out per job to monitor 100% of tech activity, efficiency, and proficiency.</p></div>
+      <div class="card"><h3>Warranty Claim Tracking</h3><p>Follow every claim to collection so nothing ages out or gets written off.</p></div>
+      <div class="card"><h3>Standard Job Codes</h3><p>Flat-rate common jobs to quote faster, schedule tighter, and benchmark tech performance.</p></div>
+      <div class="card"><h3>Parts on Work Orders</h3><p>Look up parts by number, description, or manufacturer and add them without leaving the job.</p></div>
+      <div class="card"><h3>Multi-Location Visibility</h3><p>See service performance across every store in real time, drillable to the transaction.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. TECHNICIAN PRODUCTIVITY (MOBILE) ============ -->
+<section class="split alt">
+  <div class="wrap">
+    <div>
+      <span class="kicker">ASPEN Mobile</span>
+      <h2>Give Every Technician a Workstation in Their Pocket</h2>
+      <ul>
+        <li>Add comments hands-free with voice-to-text</li>
+        <li>Attach photos straight to work orders and warranty claims</li>
+        <li>Clock in and out of jobs from the machine</li>
+        <li>Look up parts and stock from the field</li>
+      </ul>
+      <a class="link" href="#">Explore ASPEN Mobile →</a>
+      <div class="quote">
+        <p>"Voice-to-text helps with labor time and some job efficiency, since they can perform 2 jobs at once. They don't need to spend as much time doing paperwork afterwards."</p>
+        <div class="who">Jeff Davidson — Service Manager, Equipment East</div>
+      </div>
+    </div>
+    <img class="shot" src="https://static.wixstatic.com/media/1df144_34fa1da1ee5e4c82aa8aca9ff3aaaa59~mv2.png/v1/fill/w_381,h_317,al_c,q_95/Placeholder%20Image.png" alt="Technician using ASPEN Mobile on equipment">
+  </div>
+</section>
+
+<!-- ============ 9. SERVICE QUEUE ============ -->
+<section class="split">
+  <div class="wrap">
+    <img class="shot" src="https://static.wixstatic.com/media/1df144_60c027bfa4da4299a2ac8c026394654b~mv2.png/v1/crop/x_0,y_0,w_875,h_803/fill/w_335,h_305,al_c,q_95/Service-Queue-Main-Screen-Image_edited.png" alt="ASPEN Service Queue main screen">
+    <div>
+      <span class="kicker">ASPEN Service Queue</span>
+      <h2>See Every Job, Every Tech, Every Bay — Live</h2>
+      <ul>
+        <li>All committed work orders on one intuitive screen</li>
+        <li>Detailed activity history for every order</li>
+        <li>Live status — no shop walks, no phone calls</li>
+        <li>Real-time notifications keep everyone in sync</li>
+      </ul>
+      <a class="link" href="#">Explore ASPEN Service Queue →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10. WARRANTY ============ -->
+<section class="split alt">
+  <div class="wrap">
+    <div>
+      <span class="kicker">Warranty Management</span>
+      <h2>Stop Writing Off Warranty Work</h2>
+      <ul>
+        <li>Track every outstanding claim through to collection</li>
+        <li>Attach photos at claim creation for faster approval</li>
+        <li>Submit electronically through OEM integrations — John Deere, Kubota, CNH, AGCO, Bobcat and more</li>
+        <li>See aging warranty receivables in real-time reporting</li>
+      </ul>
+      <a class="link" href="#">See all OEM integrations →</a>
+    </div>
+    <img class="shot" src="https://static.wixstatic.com/media/1df144_e3705d79a3d94f648b8e339348ebd39c~mv2.png/v1/fill/w_865,h_290,al_c,q_95/image%20(28).png" alt="Dealer processing warranty claim with ASPEN Mobile">
+  </div>
+</section>
+
+<!-- ============ 11. REPORTING ============ -->
+<section class="split">
+  <div class="wrap">
+    <img class="shot" src="https://static.wixstatic.com/media/1df144_348dde44031949009b052789e2ec1888~mv2.png/v1/fill/w_995,h_575,al_c,q_95/ASPEN%20-%20Updated%20Main%20Image.png" alt="ASPEN real-time reporting dashboard">
+    <div>
+      <span class="kicker">Reporting & Analytics</span>
+      <h2>Know Your Shop's Numbers Without Asking for Them</h2>
+      <ul>
+        <li>Technician efficiency and proficiency at a glance</li>
+        <li>Work-in-progress aging and open work order value</li>
+        <li>Warranty receivables and claim aging</li>
+        <li>Service absorption trends across all locations</li>
+      </ul>
+      <a class="link" href="#">Explore ASPEN reporting →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 12. COMPARISON ============ -->
+<section class="compare alt">
+  <div class="wrap center">
+    <span class="kicker">The Real Comparison</span>
+    <h2 class="sec">ASPEN vs. the Way You're Doing It Now</h2>
+    <table>
+      <thead>
+        <tr><th>Capability</th><th>Paper & Whiteboards</th><th>Generic ERP / Accounting</th><th class="aspen-col">ASPEN</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Real-time job status</td><td class="no">—</td><td class="no">—</td><td class="aspen-col yes">✓</td></tr>
+        <tr><td>Tech time capture per job</td><td class="no">—</td><td class="no">—</td><td class="aspen-col yes">✓</td></tr>
+        <tr><td>OEM warranty submission</td><td class="no">—</td><td class="no">—</td><td class="aspen-col yes">✓</td></tr>
+        <tr><td>Parts integrated on work orders</td><td class="no">—</td><td class="no">—</td><td class="aspen-col yes">✓</td></tr>
+        <tr><td>Field / mobile work orders</td><td class="no">—</td><td class="no">—</td><td class="aspen-col yes">✓</td></tr>
+        <tr><td>Service absorption reporting</td><td class="no">—</td><td class="no">—</td><td class="aspen-col yes">✓</td></tr>
+        <tr><td>Built for equipment dealers</td><td class="no">—</td><td class="no">—</td><td class="aspen-col yes">✓</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 13. SUCCESS STORIES ============ -->
+<section class="stories" id="stories">
+  <div class="wrap center">
+    <span class="kicker">Success Stories</span>
+    <h2 class="sec">Dealers Running More Profitable Shops with ASPEN</h2>
+    <div class="grid-2">
+      <div class="story">
+        <span class="tag">Service Efficiency</span>
+        <h3>Equipment East</h3>
+        <p>"Our techs are probably saving 15–30 minutes per work order, sometimes our techs are doing 2–3 jobs per day. At that volume, the efficiencies really add up."</p>
+        <div class="who"><strong>Jeff Davidson</strong> — Service Manager</div>
+        <p style="margin-top:16px"><a class="link" href="#">Read the case study →</a></p>
+      </div>
+      <div class="story">
+        <span class="tag">Multi-Location Rollout</span>
+        <h3>Holland Equipment Services</h3>
+        <p>"We jumped on ASPEN Mobile to get it into our organization as fast as possible. We rolled it out in Athens, then another location two weeks after… now we have five locations up and running."</p>
+        <div class="who"><strong>Brent Gravenhof</strong> — COO</div>
+        <p style="margin-top:16px"><a class="link" href="#">Read the case study →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 14. FAQ ============ -->
+<section class="faq">
+  <div class="wrap">
+    <div class="center">
+      <span class="kicker">Common Questions</span>
+      <h2 class="sec">Everything You Need to Know About ASPEN Service</h2>
+    </div>
+    <div class="list">
+      <div class="item"><button class="q">What does service department software do for an equipment dealership?<span class="chev">▾</span></button><div class="a"><p>It centralizes work orders, technician time, parts, and warranty claims in one system — eliminating paper tickets and double entry so your shop bills more hours and collects every dollar it earns.</p></div></div>
+      <div class="item"><button class="q">How does ASPEN track technician time and efficiency?<span class="chev">▾</span></button><div class="a"><p>Technicians clock in and out of each job from ASPEN Mobile or the shop. Managers see live status in Service Queue and efficiency reporting rolls up automatically — no timesheets to chase.</p></div></div>
+      <div class="item"><button class="q">Can ASPEN handle warranty claims for multiple OEMs?<span class="chev">▾</span></button><div class="a"><p>Yes. ASPEN tracks claims across John Deere, Kubota, CNH, AGCO, Bobcat and more, with electronic submission and photo attachments — so you collect on 100% of outstanding claims.</p></div></div>
+      <div class="item"><button class="q">Does ASPEN work for field service and on-site repairs?<span class="chev">▾</span></button><div class="a"><p>Yes. ASPEN Mobile lets techs open work orders, add parts, attach photos, and clock time from the customer's site — everything syncs back to the DMS in real time.</p></div></div>
+      <div class="item"><button class="q">How does Service Queue work with the ASPEN DMS?<span class="chev">▾</span></button><div class="a"><p>Service Queue is a real-time view layered directly on your ASPEN work order data — one database, no syncing, no re-entry. What the shop sees is what accounting bills.</p></div></div>
+      <div class="item"><button class="q">Can technicians use ASPEN on phones and tablets?<span class="chev">▾</span></button><div class="a"><p>Yes. ASPEN Mobile runs on smartphones and tablets, with voice-to-text comments and camera integration built for shop and field conditions.</p></div></div>
+      <div class="item"><button class="q">How does service reporting work across multiple locations?<span class="chev">▾</span></button><div class="a"><p>Dashboards consolidate every store in real time — technician efficiency, WIP aging, warranty receivables, and absorption — drillable down to the individual transaction.</p></div></div>
+      <div class="item"><button class="q">How long does it take to get our service department live on ASPEN?<span class="chev">▾</span></button><div class="a"><p>Our implementation team follows a proven migration process with a dedicated project manager, on-site training at go-live, and ongoing virtual training — designed to minimize downtime for your team.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 15. FINAL CTA ============ -->
+<section class="final" id="demo">
+  <div class="wrap">
+    <div>
+      <h2>Ready to Run a More Profitable Service Department?</h2>
+      <p>Every dealership's shop runs differently. Book a demo and we'll walk through your service workflow — and show you exactly where the hours and dollars are hiding.</p>
+      <div class="contact">
+        <strong>303-932-6875</strong> · sales@aspendealers.com<br>
+        A Constellation Software company · Serving dealers since 1978
+      </div>
+    </div>
+    <div class="form">
+      <h3>Book A Demo</h3>
+      <label for="f1">Name</label><input id="f1" type="text" placeholder="Your name">
+      <label for="f2">Work Email</label><input id="f2" type="email" placeholder="you@dealership.com">
+      <label for="f3">Dealership</label><input id="f3" type="text" placeholder="Dealership name">
+      <label for="f4">Phone</label><input id="f4" type="tel" placeholder="(555) 555-5555">
+      <button class="btn btn-primary">Book A Demo</button>
+      <small>We'll reach out within one business day.</small>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <img src="https://static.wixstatic.com/media/1df144_898b8080ce1c4855ab5256b6fbc3bd20~mv2.png/v1/fill/w_156,h_49,al_c,q_95/aspen-logo-by-charter.png" alt="ASPEN by Charter" style="height:40px;width:auto">
+    <div>© 2026 Charter Software Inc, a Constellation Software Company · <a href="#">Privacy Policy</a> · <a href="#">Terms of Use</a></div>
+  </div>
+</footer>
+
+<!-- Mobile sticky CTA -->
+<div class="sticky-cta"><a class="btn btn-primary" href="#demo">Book A Demo</a></div>
+
+<script>
+// FAQ accordion
+document.querySelectorAll('.faq .q').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var item=btn.parentElement;
+    var wasOpen=item.classList.contains('open');
+    document.querySelectorAll('.faq .item.open').forEach(function(i){i.classList.remove('open')});
+    if(!wasOpen)item.classList.add('open');
+  });
+});
+// ROI calculator: techs × 3 WOs/day × min saved × 250 days × rate
+function roi(){
+  var t=+document.getElementById('techs').value||0;
+  var m=+document.getElementById('mins').value||0;
+  var r=+document.getElementById('rate').value||0;
+  var dollars=t*3*(m/60)*250*r;
+  document.getElementById('roiOut').firstChild.textContent='$'+Math.round(dollars).toLocaleString();
+}
+['techs','mins','rate'].forEach(function(id){document.getElementById(id).addEventListener('input',roi)});
+roi();
+</script>
+</body>
+</html>

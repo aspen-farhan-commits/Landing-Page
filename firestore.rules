@@ -1,0 +1,43 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Admin allowlist — must match ADMIN_EMAILS in public/admin.js.
+    // Add staff Google-account emails here to grant dashboard access.
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in [
+          'farhan.iftikhar@constellationdealer.com'
+        ];
+    }
+
+    // Demo requests: the public website may CREATE a submission.
+    // Only allowlisted admins may READ. No edits or deletes from clients.
+    match /demoRequests/{docId} {
+      allow read: if isAdmin();
+      allow create: if
+        request.resource.data.keys().hasOnly(['name','email','dealership','phone','page','createdAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 100
+        && request.resource.data.email is string
+        && request.resource.data.email.matches('.+@.+[.].+')
+        && request.resource.data.email.size() <= 200
+        && request.resource.data.dealership is string
+        && request.resource.data.dealership.size() >= 2
+        && request.resource.data.dealership.size() <= 200
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() >= 7
+        && request.resource.data.phone.size() <= 40
+        && request.resource.data.page is string
+        && request.resource.data.createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+    // Deny everything else by default.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
