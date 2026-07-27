@@ -1,0 +1,14 @@
+---
+description: Keep admin email allowlists in sync between client and Firestore rules
+globs: public/admin.js,firestore.rules
+alwaysApply: false
+---
+
+# Admin email allowlist sync
+
+Admin access is gated in **two** places. They must stay identical:
+
+1. `ADMIN_EMAILS` in `public/admin.js` (client-side gate)
+2. `isAdmin()` in `firestore.rules` (server-side gate)
+
+When adding or removing an admin email, update both files in the same change. Never update only one side.

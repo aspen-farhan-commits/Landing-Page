@@ -1,0 +1,21 @@
+---
+description: ASPEN brand tokens, tone, and shared-asset conventions for HTML/CSS
+globs: public/**/*.{html,css}
+alwaysApply: false
+---
+
+# Brand and design
+
+## Tokens
+
+Use CSS variables from `public/styles.css` (`--aspen-green`, `--aspen-blue`, `--aspen-navy`, `--bg-soft`, `--grad`, etc.). Do not invent a parallel color system.
+
+## Tone
+
+Plainspoken, benefit-led, equipment-dealer language. Not automotive/CDK copy.
+
+## CTA and shared assets
+
+- Primary CTA: “Book A Demo”
+- Reuse shared assets: `styles.css`, `form.js`, `firebase-config.js`
+- Keep page structure consistent with existing nav, hero, and section patterns

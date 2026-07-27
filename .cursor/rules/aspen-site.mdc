@@ -1,0 +1,29 @@
+---
+description: ASPEN marketing site structure, Firebase hosting, and deploy workflow
+alwaysApply: true
+---
+
+# ASPEN by Charter — Marketing Site
+
+Static HTML/CSS/JS site for ASPEN equipment dealership management software.
+
+## Layout
+
+- Live pages live under `public/` (`index.html`, `services.html`, `about.html`, `admin.html`)
+- Shared assets: `public/styles.css`, `public/form.js`, `public/admin.js`, `public/firebase-config.js`
+- Firebase: `firebase.json`, `firestore.rules`, `.firebaserc`
+- Live: https://landing-page-c7f34.web.app
+
+## Stack
+
+- No build step, no React, no `package.json`
+- Firebase Hosting serves `public/` (`cleanUrls: true`)
+- Demo form writes to Firestore `demoRequests`; admin dashboard uses Google Auth
+
+## Deploy
+
+```bash
+npx firebase-tools deploy --only hosting,firestore:rules
+```
+
+Or run `./deploy.sh`. Always deploy hosting and firestore rules together when either changes.
